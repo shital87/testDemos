@@ -1,0 +1,17 @@
+import time
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+
+driver = webdriver.Chrome()
+driver.get("https://rahulshettyacademy.com/client/#/auth/login")
+driver.maximize_window()
+driver.find_element(By.LINK_TEXT,"Forgot password?").click()
+driver.find_element(By.XPATH,"//form/div[1]/input").send_keys("demo@gmail.com")  #traversing using xpath
+driver.find_element(By.CSS_SELECTOR,"form div:nth-child(2) input").send_keys("Discover") # traversing using css selector using css
+driver.find_element(By.CSS_SELECTOR,"#confirmPassword").send_keys("Discover")
+#driver.find_element(By.XPATH,"//button[@type='submit']").click()
+driver.find_element(By.XPATH,"//button[text()='Save New Password']").click() # using name on the button to click
+#//input[@placeholder='Enter your email address']
+
+
+time.sleep(2)
